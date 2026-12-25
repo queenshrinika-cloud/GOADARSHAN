@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import type {Tour} from '../app/data';
+export default function TourCard({tour}:{tour:Tour}){return <article className="tour-card"><Link href={'/'+tour.slug} className="tour-image"><Image src={tour.image} alt={tour.name+' in Goa'} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw"/><span className="tour-label">{tour.label}</span></Link><div className="tour-body"><div className="tour-meta">◷ {tour.duration}<span>•</span> Goa</div><Link href={'/'+tour.slug}><h3>{tour.name}</h3></Link><p>{tour.short}</p><div className="tour-bottom"><div><small>{tour.price==='On request'?'Tailored quote':'Indicative from'}</small><strong>{tour.price}{tour.price!=='On request'&&<em> / person</em>}</strong></div><Link href={'/'+tour.slug} className="card-link" aria-label={'View '+tour.name}>View tour</Link></div></div></article>}
